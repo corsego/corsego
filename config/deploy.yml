@@ -7,7 +7,7 @@ image: yshmarov/corsego
 # Deploy to these servers.
 servers:
   web:
-    - 188.245.75.73
+    - 5.222.54.11
 
 # Enable SSL auto certification via Let's Encrypt.
 # Note: If using Cloudflare, set encryption mode in SSL/TLS setting to "Full" to enable CF-to-app encryption.
@@ -54,17 +54,15 @@ volumes:
 asset_path: /rails/public/assets
 
 # Configure the image builder.
-# Build on the remote server (native x86_64, no QEMU emulation needed).
 builder:
   arch: amd64
-  remote: ssh://root@188.245.75.73
 
 # Use accessory services (secrets come from .kamal/secrets).
 accessories:
   db:
     image: postgres:17
-    host: 188.245.75.73
-    port: '127.0.0.1:5432:5432'
+    host: 5.222.54.11
+    port: '127.0.0.1:5433:5432'
     env:
       clear:
         POSTGRES_USER: corsego
