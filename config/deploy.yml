@@ -71,3 +71,24 @@ accessories:
         - POSTGRES_PASSWORD
     directories:
       - corsego_postgres_data:/var/lib/postgresql
+  db_backup:
+    # Daily pg_dump to Cloudflare R2 (bucket corsego-backups), kept 30 days.
+    # Manual run: ssh root@5.222.54.11 docker exec corsego-db_backup backup.sh
+    image: yshmarov/postgres-backup-s3:18
+    host: 5.222.54.11
+    env:
+      clear:
+        SCHEDULE: '0 3 * * *'
+        BACKUP_KEEP_DAYS: 30
+        S3_BUCKET: corsego-backups
+        S3_PREFIX: backups/postgres
+        S3_REGION: auto
+        S3_S3V4: 'yes'
+        POSTGRES_HOST: corsego-db
+        POSTGRES_DATABASE: corsego_production
+        POSTGRES_USER: corsego
+      secret:
+        - POSTGRES_PASSWORD
+        - S3_ENDPOINT
+        - S3_ACCESS_KEY_ID
+        - S3_SECRET_ACCESS_KEY
